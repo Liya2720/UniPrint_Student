@@ -152,4 +152,22 @@ class PrintServiceTest {
                 () -> failing.submit("BW", 10, "STAFF", false, false),
                 "Сбой сохранения должен приводить к ошибке, а не к успеху");
     }
+
+    @Test
+    @DisplayName("Карточка A: WIDE, 10, STAFF -> 500")
+    void wideFormatStaff() {
+        assertAmount(500.0, service.submit("WIDE", 10, "STAFF", false, false));
+    }
+
+    @Test
+    @DisplayName("Карточка A: WIDE, 10, STUDENT -> 450 (скидка только на печать)")
+    void wideFormatStudent() {
+        assertAmount(450.0, service.submit("WIDE", 10, "STUDENT", false, false));
+    }
+
+    @Test
+    @DisplayName("Карточка A: WIDE, 10, STUDENT, urgent+delivery -> 450 + 100 + 200 = 750")
+    void wideFormatStudentUrgentDelivery() {
+        assertAmount(750.0, service.submit("WIDE", 10, "STUDENT", true, true));
+    }
 }

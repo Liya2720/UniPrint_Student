@@ -2,7 +2,8 @@ package ru.uniprint;
 
 public enum PrintType {
     BW(5),
-    COLOR(15);
+    COLOR(15),
+    WIDE(50);
 
     private final double tariff;
 
@@ -21,6 +22,7 @@ public enum PrintType {
         return switch (value) {
             case "BW" -> BW;
             case "COLOR" -> COLOR;
+            case "WIDE" -> WIDE;
             default -> throw new IllegalArgumentException("Недопустимый тип печати: " + value);
         };
     }
